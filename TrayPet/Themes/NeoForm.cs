@@ -34,11 +34,16 @@ public class NeoForm : Form
         UpdateFrame();
     }
 
-    private void ApplySystemTheme()
+    internal static bool ReadDarkTheme()
     {
         const string personalize = @"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize";
+        return !SystemInformation.HighContrast && Registry.GetValue(personalize, "AppsUseLightTheme", 1) is 0;
+    }
+
+    private void ApplySystemTheme()
+    {
         bool highContrast = SystemInformation.HighContrast;
-        IsDarkTheme = !highContrast && Registry.GetValue(personalize, "AppsUseLightTheme", 1) is 0;
+        IsDarkTheme = ReadDarkTheme();
         BackColor = highContrast ? SystemColors.Window :
             IsDarkTheme ? Color.FromArgb(32, 32, 32) : Color.FromArgb(243, 243, 243);
         ForeColor = highContrast ? SystemColors.WindowText :

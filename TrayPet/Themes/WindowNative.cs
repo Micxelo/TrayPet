@@ -33,6 +33,8 @@ internal static class WindowNative
 
     internal const int DWMWA_USE_IMMERSIVE_DARK_MODE_LEGACY = 19;
     internal const int DWMWA_USE_IMMERSIVE_DARK_MODE = 20;
+    internal const int DWMWA_WINDOW_CORNER_PREFERENCE = 33;
+    internal const int DWMWCP_ROUND = 2;
     internal const int DWMWA_SYSTEMBACKDROP_TYPE = 38;
     internal const int DWMWA_MICA_EFFECT = 1029;
     internal const int DWMSBT_NONE = 1;
@@ -86,6 +88,25 @@ internal static class WindowNative
 
     [DllImport("user32.dll")]
     private static extern nint SendMessageW(nint window, int message, nint wParam, ref TitleBarInfo info);
+
+    [DllImport("user32.dll")]
+    private static extern nint SendMessageW(nint window, int message, nint wParam, in Rect rect);
+
+    internal static void SetTextInsets(nint window, Size size, int inset)
+    {
+        const int EM_SETRECT = 0x00B3;
+        var bounds = new Rect(inset, inset, size.Width - inset, size.Height - inset);
+        SendMessageW(window, EM_SETRECT, 0, in bounds);
+    }
+
+    [DllImport("user32.dll", CharSet = CharSet.Unicode, ExactSpelling = true)]
+    private static extern nint SendMessageW(nint window, int message, nint wParam, string text);
+
+    internal static void SetInputCue(nint window, string text)
+    {
+        const int EM_SETCUEBANNER = 0x1501;
+        SendMessageW(window, EM_SETCUEBANNER, 1, text);
+    }
 
     [DllImport("user32.dll")]
     internal static extern bool IsZoomed(nint window);

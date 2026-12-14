@@ -1,6 +1,8 @@
+using TrayPet.Themes;
+
 namespace TrayPet.WinForms;
 
-public class MainForm : Themes.NeoForm
+public class MainForm : NeoForm
 {
     public MainForm()
     {
